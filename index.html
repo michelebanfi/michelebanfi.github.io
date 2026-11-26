@@ -4,523 +4,386 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Michele Banfi — PhD Researcher in Quantum Error Correction</title>
-  
+
   <!-- Primary Meta Tags -->
   <meta name="title" content="Michele Banfi — PhD Researcher in Quantum Error Correction" />
-  <meta name="description" content="Personal academic portfolio and research publications of Michele Banfi, PhD student in Quantum Error Correction, QLDPC decoding, and quantum transpilation at Politecnico di Milano." />
+  <meta name="description" content="Academic portfolio and publications of Michele Banfi, PhD researcher in Quantum Error Correction, QLDPC decoding, certified ML benchmarking, and quantum transpilation at Politecnico di Milano." />
   <meta name="author" content="Michele Banfi" />
-  <meta name="keywords" content="Michele Banfi, Quantum Error Correction, QEC, QLDPC, Ordered Statistics Decoding, BF-OSD, Quantum Computing, Politecnico di Milano, Quantum Transpilation" />
+  <meta name="keywords" content="Michele Banfi, Quantum Error Correction, QEC, QLDPC, Ordered Statistics Decoding, BF-OSD, Maximum-Likelihood Benchmarking, Quantum Computing, Politecnico di Milano, Quantum Transpilation" />
   <meta name="robots" content="index, follow" />
 
-  <!-- Open Graph / Facebook -->
+  <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://michelebanfi.github.io/" />
   <meta property="og:title" content="Michele Banfi — PhD Researcher in Quantum Error Correction" />
   <meta property="og:description" content="PhD researcher in Quantum Error Correction, QLDPC decoding, and quantum transpilation at Politecnico di Milano." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Michele Banfi — PhD Researcher in Quantum Error Correction" />
+  <meta name="twitter:description" content="PhD researcher in Quantum Error Correction, QLDPC decoding, and quantum transpilation at Politecnico di Milano." />
 
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary" />
-  <meta property="twitter:title" content="Michele Banfi — PhD Researcher in Quantum Error Correction" />
-  <meta property="twitter:description" content="PhD researcher in Quantum Error Correction, QLDPC decoding, and quantum transpilation at Politecnico di Milano." />
+  <!-- Minimal Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='600' font-size='14' fill='%23ffffff'%3EMB%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google Scholar Meta Tags -->
-  <meta name="citation_author" content="Michele Banfi" />
-  <meta name="citation_title" content="Best-First Ordered Statistics Decoding of Quantum LDPC Codes" />
-  <meta name="citation_publication_date" content="2026" />
-  <meta name="citation_arxiv_id" content="2605.25777" />
-  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2605.25777" />
-
-  <!-- Google Fonts: Inter, JetBrains Mono & PT Serif -->
+  <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Subtle Interactive Canvas for QEC Lattice (High Transparency) -->
+  <!-- Optional Subtle QEC Stabilizer Lattice in Desktop Margins -->
   <canvas id="qec-canvas" aria-hidden="true"></canvas>
 
-  <!-- Sticky Minimalist Header -->
+  <!-- Minimal Sticky Navigation -->
   <header class="site-header">
     <div class="nav-container">
-      <a href="#" class="brand" aria-label="Michele Banfi Homepage">
-        Michele Banfi
-      </a>
-
+      <a href="#about" class="brand" aria-label="Michele Banfi Homepage">Michele Banfi</a>
       <nav aria-label="Main Navigation">
         <ul class="nav-links">
-          <li><a href="#about" class="nav-link">About</a></li>
           <li><a href="#works" class="nav-link">Works</a></li>
-          <li><a href="#libraries" class="nav-link">Libraries</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
           <li><a href="#experience" class="nav-link">Experience</a></li>
-          <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- Main Container -->
+  <!-- Main Content -->
   <main class="page-wrapper" id="about">
-    
-    <!-- Hero / Intro -->
-    <section class="hero-section">
+
+    <!-- Intro / Bio -->
+    <section class="hero-section" aria-label="Introduction">
       <div class="hero-header">
         <h1 class="hero-name">Michele Banfi</h1>
-        <div class="hero-title">
-          <span>PhD Researcher in Quantum Error Correction</span>
-          <span aria-hidden="true">·</span>
-          <a href="https://www.deib.polimi.it/" target="_blank" rel="noopener noreferrer" class="affiliation-link">Politecnico di Milano</a>
-        </div>
+        <p class="hero-affiliation">
+          PhD Student in Information Technology · <a href="https://www.deib.polimi.it/" target="_blank" rel="noopener noreferrer">Politecnico di Milano</a>
+        </p>
       </div>
 
       <div class="hero-bio">
         <p>
-          I am a PhD student in Information Technology at <a href="https://www.polimi.it/" target="_blank" rel="noopener noreferrer">Politecnico di Milano</a>.
-          My research is in <strong>quantum computing</strong>, with a focus on <strong>quantum error correction (QEC)</strong> and <strong>quantum compiler architectures</strong>:
+          My research focuses on <strong>quantum error correction</strong> and <strong>quantum compiler architectures</strong>, with particular emphasis on decoding and benchmarking quantum LDPC codes under circuit-level noise:
         </p>
 
         <ul class="hero-interests">
           <li>
-            <strong>QLDPC & Stabilizer Codes</strong>: designing high-rate quantum low-density parity-check code families, syndrome extraction circuits, and fault-tolerant architectures.
+            <strong>QLDPC Decoding &amp; Benchmarking</strong> — developing low-latency decoders such as <a href="https://arxiv.org/abs/2605.25777" target="_blank" rel="noopener noreferrer">Best-First Ordered Statistics Decoding (BF-OSD)</a> and frameworks for <a href="https://arxiv.org/abs/2610.28008" target="_blank" rel="noopener noreferrer">certified maximum-likelihood benchmarking</a>.
           </li>
           <li>
-            <strong>Low-Latency Decoding Algorithms</strong>: belief propagation and <a href="https://arxiv.org/abs/2605.25777" target="_blank" rel="noopener noreferrer">Best-First Ordered Statistics Decoding (BF-OSD)</a> to explore error candidate spaces with drastically lower complexity.
+            <strong>Fault-Tolerant Code Architectures</strong> — designing high-rate quantum low-density parity-check code families and syndrome extraction circuits.
           </li>
           <li>
-            <strong>Quantum Circuit Transpilation</strong>: <a href="https://arxiv.org/abs/2512.09834" target="_blank" rel="noopener noreferrer">transformer-based algorithms</a> for mapping abstract quantum circuits to hardware-native gate sets and connectivity constraints (e.g., trapped ions and superconducting processors).
+            <strong>Quantum Circuit Transpilation</strong> — exploring <a href="https://arxiv.org/abs/2512.09834" target="_blank" rel="noopener noreferrer">transformer-based algorithms</a> to map abstract circuits onto hardware-native gate sets and connectivity constraints.
           </li>
         </ul>
       </div>
 
-      <div class="hero-social-links">
-        <a href="https://scholar.google.com/citations?user=4v8a0AsAAAAJ&hl=it" target="_blank" rel="noopener noreferrer" class="hero-social-link">Google Scholar</a>
-        <a href="https://github.com/michelebanfi" target="_blank" rel="noopener noreferrer" class="hero-social-link">GitHub</a>
-        <a href="https://huggingface.co/michelinolinolino" target="_blank" rel="noopener noreferrer" class="hero-social-link">Hugging Face</a>
-        <a href="https://www.linkedin.com/in/michele-banfi-009872209" target="_blank" rel="noopener noreferrer" class="hero-social-link">LinkedIn</a>
-        <a href="mailto:michele.banfi@polimi.it" class="hero-social-link">Email</a>
-      </div>
+      <nav class="hero-links" aria-label="Profiles and Contact">
+        <a href="https://scholar.google.com/citations?user=4v8a0AsAAAAJ&hl=it" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a href="https://github.com/michelebanfi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://huggingface.co/michelinolinolino" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+        <a href="https://www.linkedin.com/in/michele-banfi-009872209" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:michele.banfi@polimi.it">Email</a>
+      </nav>
     </section>
 
-    <!-- Publications Section -->
+    <!-- Selected Works (Papers & Software) -->
     <section class="section" id="works" aria-labelledby="works-heading">
-      <span id="publications" style="display: none;"></span>
       <div class="section-header">
-        <h2 id="works-heading" class="section-title">Works & Preprints</h2>
-        <span id="pub-count" class="section-subtitle">2 works</span>
+        <h2 id="works-heading" class="section-title">Selected Works</h2>
       </div>
 
-      <!-- Search & Category Filters -->
-      <div class="pub-toolbar">
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          </span>
-          <input
-            type="text"
-            id="pub-search"
-            class="search-input"
-            placeholder="Search works by title, author, keyword, or abstract... (Press '/' to focus)"
-            aria-label="Search works"
-          />
-          <button type="button" id="search-clear" class="search-clear" aria-label="Clear search">
-            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          </button>
-        </div>
+      <!-- Preprints & Papers -->
+      <div class="subsection">
+        <h3 class="subsection-label">Papers &amp; Preprints</h3>
 
-        <div class="filter-tags" role="toolbar" aria-label="Filter works by topic">
-          <button type="button" class="filter-btn active" data-filter="all">All</button>
-          <button type="button" class="filter-btn" data-filter="qec">Quantum Error Correction & Decoding</button>
-          <button type="button" class="filter-btn" data-filter="transpilation">Quantum Transpilation</button>
-        </div>
-      </div>
+        <div class="editorial-list">
 
-      <!-- Publication List -->
-      <div class="pub-list" id="pub-list">
-        
-        <!-- Paper 1 -->
-        <article class="pub-item" data-category="qec" data-tags="Quantum Error Correction, QLDPC, Decoding, Ordered Statistics Decoding, BF-OSD, quant-ph">
-          <div class="pub-meta">
-            <span class="pub-badge">arXiv:2605.25777 [quant-ph]</span>
-            <span class="pub-year">May 2026</span>
-          </div>
-          <h3 class="pub-title">
-            <a href="https://arxiv.org/abs/2605.25777" target="_blank" rel="noopener noreferrer">
-              Best-First Ordered Statistics Decoding of Quantum LDPC Codes
-            </a>
-          </h3>
-          <p class="pub-authors">
-            <span class="author-me">Michele Banfi</span>, Sebastiano Corli, Paolo Zentilini, Luca Barletta, Alberto Tarable, Marco Ferrari
-          </p>
-          <div class="pub-tags">
-            <span class="tag">Quantum Error Correction</span>
-            <span class="tag">QLDPC Codes</span>
-            <span class="tag">Ordered Statistics Decoding</span>
-            <span class="tag">Belief Propagation</span>
-          </div>
-          <div class="pub-links">
-            <a href="https://arxiv.org/abs/2605.25777" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              arXiv
-            </a>
-            <a href="https://arxiv.org/pdf/2605.25777" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-              PDF
-            </a>
-            <button type="button" class="btn btn-outline btn-sm btn-toggle-abstract" aria-expanded="false">
-              Abstract
-            </button>
-            <button type="button" class="btn btn-outline btn-sm btn-toggle-bibtex" aria-expanded="false">
-              BibTeX
-            </button>
-          </div>
-
-          <!-- Abstract Drawer -->
-          <div class="pub-drawer abstract-drawer">
-            <div class="abstract-content">
-              <strong>Abstract:</strong> We propose Best-First Ordered Statistics Decoding (BF-OSD), an algorithmic enhancement to the belief propagation plus ordered statistics decoding pipeline for quantum low-density parity-check (QLDPC) codes. By prioritizing error candidates through a best-first heuristic tree search over syndrome-compatible sub-spaces, BF-OSD achieves decoding performance on par with higher-order OSD while drastically cutting candidate exploration complexity and latency.
+          <!-- Paper 1: Oct 2026 -->
+          <article class="work-row">
+            <div class="row-rail">
+              <time class="row-date" datetime="2026-10">Oct 2026</time>
             </div>
-          </div>
+            <div class="row-body">
+              <h4 class="work-title">
+                <a href="https://arxiv.org/abs/2610.28008" target="_blank" rel="noopener noreferrer">
+                  Certified Non-Degenerate Maximum-Likelihood Benchmarking of Quantum LDPC Decoders
+                </a>
+              </h4>
+              <p class="work-authors">
+                <span class="author-me">Michele Banfi</span>, Marco Ferrari, Antonino Favano, Alberto Tarable, Luca Barletta
+              </p>
+              <div class="work-meta-row">
+                <span class="venue-code">arXiv:2610.28008 [cs.IT]</span>
+                <div class="work-actions">
+                  <a href="https://arxiv.org/abs/2610.28008" target="_blank" rel="noopener noreferrer" class="action-link">arXiv</a>
+                  <a href="https://arxiv.org/pdf/2610.28008" target="_blank" rel="noopener noreferrer" class="action-link">PDF</a>
+                  <a href="https://github.com/michelebanfi/qldpc-certificate-benchmark" target="_blank" rel="noopener noreferrer" class="action-link">Code</a>
+                  <button type="button" class="action-link action-toggle btn-toggle-abstract" aria-expanded="false">Abstract</button>
+                  <button type="button" class="action-link action-toggle btn-toggle-bibtex" aria-expanded="false">BibTeX</button>
+                </div>
+              </div>
 
-          <!-- BibTeX Drawer -->
-          <div class="pub-drawer bibtex-drawer">
-            <div class="bibtex-wrapper">
-              <pre class="bibtex-content">@article{banfi2026bestfirst,
+              <div class="pub-drawer abstract-drawer">
+                <div class="drawer-inner">
+                  <div class="abstract-box">
+                    The measured logical error rate of a quantum low-density parity-check (QLDPC) code depends on the decoding algorithm. We develop a framework that certifies non-degenerate maximum-likelihood (ML) decoding outcomes on individual sampled shots under circuit-level noise, providing a common reference for comparing decoders and codes. Upper and lower bounds on the minimum correction cost in the true and competing logical classes establish success, failure, or an undecided outcome. Branch-and-bound search refines these intervals while retaining valid bounds under resource limits. Counting the outcomes bounds the empirical ML logical error rate, with interval width equal to the undecided fraction. Results for two bivariate bicycle codes show that best-first ordered statistics decoding (BF-OSD) tracks the non-degenerate ML benchmark closely while leaving some ML-correctable shots.
+                  </div>
+                </div>
+              </div>
+
+              <div class="pub-drawer bibtex-drawer">
+                <div class="drawer-inner">
+                  <div class="code-box">
+                    <div class="code-box-header">
+                      <span class="code-box-label">BibTeX</span>
+                      <button type="button" class="copy-btn bibtex-copy-btn" aria-label="Copy BibTeX">Copy</button>
+                    </div>
+                    <pre class="bibtex-content">@article{banfi2026certified,
+  title={Certified Non-Degenerate Maximum-Likelihood Benchmarking of Quantum LDPC Decoders},
+  author={Banfi, Michele and Ferrari, Marco and Favano, Antonino and Tarable, Alberto and Barletta, Luca},
+  journal={arXiv preprint arXiv:2610.28008},
+  year={2026}
+}</pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Paper 2: May 2026 -->
+          <article class="work-row">
+            <div class="row-rail">
+              <time class="row-date" datetime="2026-05">May 2026</time>
+            </div>
+            <div class="row-body">
+              <h4 class="work-title">
+                <a href="https://arxiv.org/abs/2605.25777" target="_blank" rel="noopener noreferrer">
+                  Best-First Ordered Statistics Decoding of Quantum LDPC Codes
+                </a>
+              </h4>
+              <p class="work-authors">
+                <span class="author-me">Michele Banfi</span>, Marco Ferrari, Antonino Favano, Alberto Tarable, Luca Barletta
+              </p>
+              <div class="work-meta-row">
+                <span class="venue-code">arXiv:2605.25777 [cs.IT]</span>
+                <div class="work-actions">
+                  <a href="https://arxiv.org/abs/2605.25777" target="_blank" rel="noopener noreferrer" class="action-link">arXiv</a>
+                  <a href="https://arxiv.org/pdf/2605.25777" target="_blank" rel="noopener noreferrer" class="action-link">PDF</a>
+                  <button type="button" class="action-link action-toggle btn-toggle-abstract" aria-expanded="false">Abstract</button>
+                  <button type="button" class="action-link action-toggle btn-toggle-bibtex" aria-expanded="false">BibTeX</button>
+                </div>
+              </div>
+
+              <div class="pub-drawer abstract-drawer">
+                <div class="drawer-inner">
+                  <div class="abstract-box">
+                    Belief Propagation (BP) followed by Ordered Statistics Decoding (OSD) has emerged as the gold standard for decoding quantum low-density parity-check (QLDPC) codes. Because multiple distinct error patterns can produce the same syndrome, OSD is inherently a list-decoding technique that enumerates syndrome-consistent candidates and returns the most probable one. We propose Best-First OSD (BF-OSD), which traverses the error-candidate space in order of decreasing likelihood rather than by brute-force enumeration of a pre-selected subset, and invokes OSD after a fixed, small number of BP iterations instead of conditioning on BP convergence. Monte Carlo simulations on Bivariate Bicycle codes under full circuit-level noise show that BF-OSD matches the BP+OSD baseline with 1/100th of the query budget.
+                  </div>
+                </div>
+              </div>
+
+              <div class="pub-drawer bibtex-drawer">
+                <div class="drawer-inner">
+                  <div class="code-box">
+                    <div class="code-box-header">
+                      <span class="code-box-label">BibTeX</span>
+                      <button type="button" class="copy-btn bibtex-copy-btn" aria-label="Copy BibTeX">Copy</button>
+                    </div>
+                    <pre class="bibtex-content">@article{banfi2026bestfirst,
   title={Best-First Ordered Statistics Decoding of Quantum LDPC Codes},
-  author={Banfi, Michele and Corli, Sebastiano and Zentilini, Paolo and Barletta, Luca and Tarable, Alberto and Ferrari, Marco},
+  author={Banfi, Michele and Ferrari, Marco and Favano, Antonino and Tarable, Alberto and Barletta, Luca},
   journal={arXiv preprint arXiv:2605.25777},
   year={2026}
 }</pre>
-              <button type="button" class="bibtex-copy-btn" aria-label="Copy BibTeX">
-                <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                Copy
-              </button>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <!-- Paper 2 -->
-        <article class="pub-item" data-category="transpilation" data-tags="Quantum Transpilation, Transformers, Compilers, NISQ, IonQ, OpenQASM, quant-ph">
-          <div class="pub-meta">
-            <span class="pub-badge">arXiv:2512.09834 [quant-ph]</span>
-            <span class="pub-year">Dec 2025</span>
-          </div>
-          <h3 class="pub-title">
-            <a href="https://arxiv.org/abs/2512.09834" target="_blank" rel="noopener noreferrer">
-              Transpiling quantum circuits by a transformers-based algorithm
-            </a>
-          </h3>
-          <p class="pub-authors">
-            <span class="author-me">Michele Banfi</span>, et al.
-          </p>
-          <div class="pub-tags">
-            <span class="tag">Quantum Transpilation</span>
-            <span class="tag">Transformer Models</span>
-            <span class="tag">Gate Synthesis</span>
-            <span class="tag">Circuit Optimization</span>
-          </div>
-          <div class="pub-links">
-            <a href="https://arxiv.org/abs/2512.09834" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-              arXiv
-            </a>
-            <a href="https://arxiv.org/pdf/2512.09834" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-              PDF
-            </a>
-            <button type="button" class="btn btn-outline btn-sm btn-toggle-abstract" aria-expanded="false">
-              Abstract
-            </button>
-            <button type="button" class="btn btn-outline btn-sm btn-toggle-bibtex" aria-expanded="false">
-              BibTeX
-            </button>
-          </div>
-
-          <!-- Abstract Drawer -->
-          <div class="pub-drawer abstract-drawer">
-            <div class="abstract-content">
-              <strong>Abstract:</strong> Transpilation of quantum circuits to hardware-native topologies and gate libraries is a critical bottleneck in NISQ and early fault-tolerant quantum devices. In this work, we introduce an autoregressive transformer architecture that learns optimal gate substitution and routing strategies, mapping OpenQASM representations to target architectures (such as IonQ trapped-ion systems) with high fidelity and reduced gate counts.
+          <!-- Paper 3: Dec 2025 -->
+          <article class="work-row">
+            <div class="row-rail">
+              <time class="row-date" datetime="2025-12">Dec 2025</time>
             </div>
-          </div>
+            <div class="row-body">
+              <h4 class="work-title">
+                <a href="https://arxiv.org/abs/2512.09834" target="_blank" rel="noopener noreferrer">
+                  Transpiling quantum circuits by a transformers-based algorithm
+                </a>
+              </h4>
+              <p class="work-authors">
+                <span class="author-me">Michele Banfi</span>, Paolo Zentilini, Sebastiano Corli, Enrico Prati
+              </p>
+              <div class="work-meta-row">
+                <span class="venue-code">arXiv:2512.09834 [quant-ph]</span>
+                <div class="work-actions">
+                  <a href="https://arxiv.org/abs/2512.09834" target="_blank" rel="noopener noreferrer" class="action-link">arXiv</a>
+                  <a href="https://arxiv.org/pdf/2512.09834" target="_blank" rel="noopener noreferrer" class="action-link">PDF</a>
+                  <button type="button" class="action-link action-toggle btn-toggle-abstract" aria-expanded="false">Abstract</button>
+                  <button type="button" class="action-link action-toggle btn-toggle-bibtex" aria-expanded="false">BibTeX</button>
+                </div>
+              </div>
 
-          <!-- BibTeX Drawer -->
-          <div class="pub-drawer bibtex-drawer">
-            <div class="bibtex-wrapper">
-              <pre class="bibtex-content">@article{banfi2025transpiling,
+              <div class="pub-drawer abstract-drawer">
+                <div class="drawer-inner">
+                  <div class="abstract-box">
+                    Gate-based quantum computation executes circuits as sequences of operations on qubit registers, making quantum assembly code structurally analogous to a low-level language. We investigate a transformer-based algorithm that transpiles quantum circuits written in OpenQASM into hardware-native gate sets tailored to specific quantum architectures, focusing on IonQ trapped-ion devices. The approach achieves 99.98% or higher transpilation accuracy on circuits up to five qubits while exhibiting polynomial worst-case complexity in register depth and circuit length.
+                  </div>
+                </div>
+              </div>
+
+              <div class="pub-drawer bibtex-drawer">
+                <div class="drawer-inner">
+                  <div class="code-box">
+                    <div class="code-box-header">
+                      <span class="code-box-label">BibTeX</span>
+                      <button type="button" class="copy-btn bibtex-copy-btn" aria-label="Copy BibTeX">Copy</button>
+                    </div>
+                    <pre class="bibtex-content">@article{banfi2025transpiling,
   title={Transpiling quantum circuits by a transformers-based algorithm},
-  author={Banfi, Michele and others},
+  author={Banfi, Michele and Zentilini, Paolo and Corli, Sebastiano and Prati, Enrico},
   journal={arXiv preprint arXiv:2512.09834},
   year={2025}
 }</pre>
-              <button type="button" class="bibtex-copy-btn" aria-label="Copy BibTeX">
-                <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                Copy
-              </button>
+                  </div>
+                </div>
+              </div>
             </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Software & Libraries -->
+      <div class="subsection">
+        <h3 class="subsection-label">Software</h3>
+
+        <div class="editorial-list">
+          <article class="work-row">
+            <div class="row-rail">
+              <span class="row-date">PyPI</span>
+            </div>
+            <div class="row-body">
+              <h4 class="work-title">
+                <a href="https://pypi.org/project/qldpc-certificate-benchmark/" target="_blank" rel="noopener noreferrer">
+                  qldpc-certificate-benchmark
+                </a>
+              </h4>
+              <p class="work-desc">
+                Certified maximum-likelihood benchmarking of quantum error-correction decoders: prove, shot by shot, whether non-degenerate ML decoding succeeds under circuit-level noise.
+              </p>
+              <div class="install-bar">
+                <code class="pip-cmd">pip install qldpc-certificate-benchmark</code>
+                <button type="button" class="copy-btn pip-copy" aria-label="Copy pip install command">Copy</button>
+              </div>
+              <div class="work-actions">
+                <a href="https://pypi.org/project/qldpc-certificate-benchmark/" target="_blank" rel="noopener noreferrer" class="action-link">PyPI ↗</a>
+                <a href="https://github.com/michelebanfi/qldpc-certificate-benchmark" target="_blank" rel="noopener noreferrer" class="action-link">GitHub ↗</a>
+                <a href="https://arxiv.org/abs/2610.28008" target="_blank" rel="noopener noreferrer" class="action-link">Paper ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 id="projects-heading" class="section-title">Other Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-body">
+            <span class="project-kicker">Mobile App · iOS &amp; Android</span>
+            <h3 class="project-title">Hiker: Offline Trail Maps</h3>
+            <p class="project-desc">
+              A mobile app for hiking, trail running, and mountain biking with high-resolution offline topographic maps, GPS tracking, and route navigation.
+            </p>
+          </div>
+          <div class="project-links">
+            <a href="https://apps.apple.com/it/app/hiker-offline-trail-maps/id6791084523?l=en-GB" target="_blank" rel="noopener noreferrer" class="project-link">
+              App Store <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.michelebanfi.hiker" target="_blank" rel="noopener noreferrer" class="project-link">
+              Google Play <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </article>
 
-      </div>
-
-      <!-- Empty state when searching -->
-      <div id="no-results" class="no-results">
-        <p>No works found matching your filter or query.</p>
-      </div>
-    </section>
-
-    <!-- Libraries Section -->
-    <section class="section" id="libraries" aria-labelledby="libraries-heading">
-      <div class="section-header">
-        <h2 id="libraries-heading" class="section-title">Libraries</h2>
-        <span class="section-subtitle">Published packages & software</span>
-      </div>
-
-      <div class="library-card">
-        <div class="library-header">
-          <h3 class="library-name">
-            <a href="https://pypi.org/project/qldpc-certificate-benchmark/" target="_blank" rel="noopener noreferrer">
-              qldpc-certificate-benchmark ↗
+        <article class="project-card">
+          <div class="project-body">
+            <span class="project-kicker">Editorial Journal · Editor &amp; Author</span>
+            <h3 class="project-title">Diatribe</h3>
+            <p class="project-desc">
+              An independent cultural and editorial journal focusing on critical analyses of contemporary ideas, culture, and society.
+            </p>
+          </div>
+          <div class="project-links">
+            <a href="https://diatribe.eu/" target="_blank" rel="noopener noreferrer" class="project-link">
+              diatribe.eu <span aria-hidden="true">↗</span>
             </a>
-          </h3>
-          <div class="pub-tags" style="margin-bottom: 0;">
-            <span class="tag">Python</span>
-            <span class="tag">PyPI Package</span>
-            <span class="tag">Quantum Error Correction</span>
           </div>
-        </div>
-
-        <p class="library-desc">
-          Certified maximum-likelihood benchmarking of quantum error-correction decoders: prove, shot by shot, whether ML decoding succeeds.
-        </p>
-
-        <div class="pip-box">
-          <span class="pip-cmd">pip install qldpc-certificate-benchmark</span>
-          <button type="button" class="pip-copy" aria-label="Copy pip install command">
-            <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2" fill="none"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            Copy
-          </button>
-        </div>
-
-        <div class="pub-links">
-          <a href="https://pypi.org/project/qldpc-certificate-benchmark/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-            PyPI Package
-          </a>
-          <a href="https://github.com/michelebanfi" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-            GitHub
-          </a>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- Research Projects -->
-    <section class="section" id="projects" aria-labelledby="projects-heading">
-      <div class="section-header">
-        <h2 id="projects-heading" class="section-title">Research Projects</h2>
-        <a href="https://github.com/michelebanfi" target="_blank" rel="noopener noreferrer" class="section-subtitle" style="text-decoration: none; color: var(--blue-ink);">View all on GitHub →</a>
-      </div>
-
-      <div class="projects-grid">
-        <a href="https://github.com/michelebanfi/anomaly-detection" target="_blank" rel="noopener noreferrer" class="project-card">
-          <div class="project-top">
-            <div class="project-header">
-              <span class="project-name">anomaly-detection</span>
-              <span class="project-arrow">↗</span>
-            </div>
-            <p class="project-desc">Finding anomalies in a Hypothyroidism dataset using Unsupervised Learning.</p>
-          </div>
-          <div class="project-footer">
-            <span class="project-lang-dot lang-python"></span>
-            <span>Python · Unsupervised Learning</span>
-          </div>
-        </a>
-
-        <a href="https://github.com/michelebanfi/chaotic-time-series-prediction" target="_blank" rel="noopener noreferrer" class="project-card">
-          <div class="project-top">
-            <div class="project-header">
-              <span class="project-name">chaotic-time-series-prediction</span>
-              <span class="project-arrow">↗</span>
-            </div>
-            <p class="project-desc">Use of Reservoir Computing to predict Chaotic Time series such as the Lorenz Attractor and the Restricted Three Body Problem.</p>
-          </div>
-          <div class="project-footer">
-            <span class="project-lang-dot lang-python"></span>
-            <span>Python · Reservoir Computing</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- External Projects -->
-    <section class="section" id="external-projects" aria-labelledby="external-heading">
-      <div class="section-header">
-        <h2 id="external-heading" class="section-title">External Projects</h2>
-        <span class="section-subtitle">Apps & editorial initiatives</span>
-      </div>
-
-      <div class="projects-grid">
-        <a href="https://apps.apple.com/it/app/hiker-offline-trail-maps/id6791084523?l=en-GB" target="_blank" rel="noopener noreferrer" class="project-card">
-          <div class="project-top">
-            <span class="project-role-badge">iOS App · Creator</span>
-            <div class="project-header">
-              <span class="project-name" style="font-family: inherit;">Hiker: Offline Trail Maps</span>
-              <span class="project-arrow">↗</span>
-            </div>
-            <p class="project-desc">A native iOS mobile app designed for hiking, trail running, and mountain biking with high-resolution offline topographic maps, GPS tracking, and route navigation.</p>
-          </div>
-          <div class="project-footer">
-            <span class="project-lang-dot lang-swift"></span>
-            <span>iOS / Swift · App Store</span>
-          </div>
-        </a>
-
-        <a href="https://diatribe.eu/" target="_blank" rel="noopener noreferrer" class="project-card">
-          <div class="project-top">
-            <span class="project-role-badge">Journal · Editor & Author</span>
-            <div class="project-header">
-              <span class="project-name" style="font-family: inherit;">Diatribe</span>
-              <span class="project-arrow">↗</span>
-            </div>
-            <p class="project-desc">An independent cultural and editorial journal focusing on critical analyses of contemporary ideas, culture, and society. Editor and published author.</p>
-          </div>
-          <div class="project-footer">
-            <span class="project-lang-dot" style="background-color: var(--blue-ink);"></span>
-            <span>Editorial Journal · diatribe.eu</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Experience & Academic Background -->
+    <!-- Research Experience -->
     <section class="section" id="experience" aria-labelledby="experience-heading">
       <div class="section-header">
-        <h2 id="experience-heading" class="section-title">Experience & Academic Background</h2>
+        <h2 id="experience-heading" class="section-title">Research Experience</h2>
       </div>
 
-      <!-- Experience (Esperienza) -->
-      <h3 class="section-subheading">Research Experience</h3>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-period">Nov 2025 – Present</div>
-          <div class="timeline-role">
-            <span>PhD Student in Quantum Error Correction</span>
+      <div class="editorial-list">
+        <div class="exp-row">
+          <div class="row-rail">
+            <span class="row-date">Nov 2025 – Present</span>
           </div>
-          <div class="timeline-org">Politecnico di Milano · Full-time</div>
-          <div class="timeline-desc">Research on Quantum Error Correction, Quantum LDPC decoders, and circuit compilation.</div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-period">May 2025 – Nov 2025 · 7 mos</div>
-          <div class="timeline-role">
-            <span>Researcher (Ricercatore)</span>
-          </div>
-          <div class="timeline-org">Università degli Studi di Milano · Contract</div>
-          <div class="timeline-desc">Quantum Intelligence Lab · Milan, Italy · On-site</div>
-        </div>
-      </div>
-
-      <!-- Academic Background (Formazione) -->
-      <h3 class="section-subheading">Academic Background</h3>
-      <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-period">Sep 2023 – Jul 2025</div>
-          <div class="timeline-role">
-            <span>Master's Degree, Artificial Intelligence for Science and Technology</span>
-          </div>
-          <div class="timeline-org">Università degli Studi di Milano-Bicocca · Quantum Computing and Complex Systems</div>
-          <div class="timeline-thesis"><strong>Thesis:</strong> <em>A Quantum Based SAT Solver for Causal Discovery</em></div>
-          <div class="timeline-competencies">
-            <span class="competency-tag">PennyLane</span>
+          <div class="row-body">
+            <h3 class="exp-role">PhD Student in Information Technology</h3>
+            <p class="exp-org">Politecnico di Milano · Department of Electronics, Information and Bioengineering (DEIB)</p>
+            <p class="exp-desc">Research on quantum error correction, QLDPC decoders, certified ML benchmarking, and quantum circuit compilation.</p>
           </div>
         </div>
 
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <div class="timeline-period">Sep 2020 – Jul 2023</div>
-          <div class="timeline-role">
-            <span>Bachelor's Degree, Information Technology</span>
+        <div class="exp-row">
+          <div class="row-rail">
+            <span class="row-date">May – Nov 2025</span>
           </div>
-          <div class="timeline-org">Università degli Studi di Milano-Bicocca</div>
-          <div class="timeline-thesis"><strong>Thesis:</strong> <em>Develop a cloud architecture for Remote Patient Monitoring</em></div>
-          <div class="timeline-competencies">
-            <span class="competency-tag">Qiskit</span>
+          <div class="row-body">
+            <h3 class="exp-role">Researcher</h3>
+            <p class="exp-org">Università degli Studi di Milano · Quantum Intelligence Lab</p>
+            <p class="exp-desc">Research on machine-learning approaches to quantum circuit transpilation.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
-    <section class="section" id="contact" aria-labelledby="contact-heading">
-      <div class="section-header">
-        <h2 id="contact-heading" class="section-title">Get in Touch</h2>
-      </div>
-
-      <div class="contact-card">
-        <p class="contact-text">
-          I am always open to discussions regarding quantum error correction, fault tolerance, collaboration on decoding algorithms, or quantum transpilation.
-        </p>
-
-        <div class="contact-links-grid">
-          <a href="mailto:michele.banfi@polimi.it" class="contact-link-item">
-            <span>michele.banfi@polimi.it</span>
-            <span class="contact-arrow">↗</span>
-          </a>
-
-          <a href="https://scholar.google.com/citations?user=4v8a0AsAAAAJ&hl=it" target="_blank" rel="noopener noreferrer" class="contact-link-item">
-            <span>Google Scholar Profile</span>
-            <span class="contact-arrow">↗</span>
-          </a>
-
-          <a href="https://github.com/michelebanfi" target="_blank" rel="noopener noreferrer" class="contact-link-item">
-            <span>GitHub Profile</span>
-            <span class="contact-arrow">↗</span>
-          </a>
-
-          <a href="https://huggingface.co/michelinolinolino" target="_blank" rel="noopener noreferrer" class="contact-link-item">
-            <span>Hugging Face Profile</span>
-            <span class="contact-arrow">↗</span>
-          </a>
-
-          <a href="https://www.linkedin.com/in/michele-banfi-009872209" target="_blank" rel="noopener noreferrer" class="contact-link-item">
-            <span>LinkedIn Profile</span>
-            <span class="contact-arrow">↗</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
+    <!-- Minimal Footer -->
     <footer class="site-footer">
-      <div>
+      <div class="footer-left">
         <span>© <span id="year">2026</span> Michele Banfi</span>
-        <span style="margin: 0 0.5rem;" aria-hidden="true">·</span>
-        <span>Hosted on GitHub Pages</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <a href="mailto:michele.banfi@polimi.it">michele.banfi@polimi.it</a>
       </div>
-      <div class="footer-links">
-        <a href="#about">Back to top ↑</a>
+      <div class="footer-right">
+        <button type="button" id="toggle-lattice-btn" class="lattice-toggle" aria-pressed="true" title="Toggle margin QEC lattice background">
+          <span class="lattice-dot" aria-hidden="true"></span>
+          <span id="lattice-toggle-label">Lattice: On</span>
+        </button>
+        <a href="#about" class="footer-top-link">Top ↑</a>
       </div>
     </footer>
 
   </main>
 
-  <!-- Floating Controls -->
-  <div class="floating-controls" aria-label="Page controls">
-    <button type="button" id="toggle-anim-btn" class="floating-btn" title="Toggle background animation" aria-label="Toggle background animation">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
-    </button>
-    <button type="button" id="back-to-top" class="floating-btn" title="Back to top" aria-label="Back to top" style="display: none;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
-    </button>
-  </div>
-
-  <!-- Toast for Copy feedback -->
+  <!-- Toast for Copy Feedback -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <!-- Scripts -->

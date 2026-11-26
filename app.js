@@ -1,111 +1,125 @@
 /**
  * Michele Banfi — Academic Portfolio
- * Interactive QEC Stabilizer Lattice & Desktop Margin Art Visualisations
+ * Interactive Margin QEC Stabilizer Lattice (idle-aware & toggleable),
+ * Expandable Abstract/BibTeX Drawers, and Clipboard Utilities
  */
 
 (function () {
   'use strict';
 
   // -------------------------------------------------------------------------
-  // 1. Interactive Quantum Error Correction (QEC) Stabilizer Lattice Canvas
+  // 1. Subtle QEC Stabilizer Lattice Canvas (Desktop Margins, Idle-Aware)
   // -------------------------------------------------------------------------
   const bgCanvas = document.getElementById('qec-canvas');
-  let bgCtx, bgWidth, bgHeight;
-  let dpr = window.devicePixelRatio || 1;
-  let bgAnimationFrameId = null;
-  let bgIsRunning = true;
+  const toggleLatticeBtn = document.getElementById('toggle-lattice-btn');
+  const toggleLatticeLabel = document.getElementById('lattice-toggle-label');
+  const prefersReducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  let bgCtx = null;
+  let bgWidth = 0;
+  let bgHeight = 0;
+  let rafId = null;
+  let latticeEnabled = true;
   let nodes = [];
   let links = [];
-  let mouse = { x: -1000, y: -1000, active: false };
+  const mouse = { x: -1000, y: -1000, active: false };
 
-  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Allow URL query ?lattice=off or saved preference to compare with/without cleanly
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const paramVal = params.get('lattice');
+    if (paramVal === 'off' || paramVal === '0' || paramVal === 'false') {
+      latticeEnabled = false;
+    } else if (paramVal === 'on' || paramVal === '1' || paramVal === 'true') {
+      latticeEnabled = true;
+    } else {
+      const saved = window.localStorage.getItem('qec-lattice');
+      if (saved === 'off') latticeEnabled = false;
+    }
+  } catch (_) {
+    // Ignore storage errors in restricted environments
+  }
 
-  function initLattice() {
-    if (!bgCanvas) return;
-    bgCtx = bgCanvas.getContext('2d');
-    bgWidth = window.innerWidth;
-    bgHeight = window.innerHeight;
-    bgCanvas.width = bgWidth * dpr;
-    bgCanvas.height = bgHeight * dpr;
-    bgCtx.scale(dpr, dpr);
+  function updateLatticeUI() {
+    document.body.classList.toggle('no-lattice', !latticeEnabled);
+    if (toggleLatticeBtn) {
+      toggleLatticeBtn.setAttribute('aria-pressed', String(latticeEnabled));
+    }
+    if (toggleLatticeLabel) {
+      toggleLatticeLabel.textContent = latticeEnabled ? 'Lattice: On' : 'Lattice: Off';
+    }
+  }
 
-    nodes = [];
-    links = [];
+  function drawLatticeFrame() {
+    if (!bgCtx) return;
+    bgCtx.clearRect(0, 0, bgWidth, bgHeight);
 
-    // Subtle lattice spacing
-    const spacing = Math.max(75, Math.min(105, Math.floor(bgWidth / 14)));
-    const cols = Math.ceil(bgWidth / spacing) + 2;
-    const rows = Math.ceil(bgHeight / spacing) + 2;
-    const offsetX = (bgWidth - (cols - 1) * spacing) / 2;
-    const offsetY = (bgHeight - (rows - 1) * spacing) / 2;
+    // Draw links
+    bgCtx.lineWidth = 1;
+    for (let i = 0; i < links.length; i++) {
+      const p1 = links[i].source;
+      const p2 = links[i].target;
+      const avgPulse = (p1.pulse + p2.pulse) * 0.5;
 
-    const grid = [];
+      bgCtx.strokeStyle =
+        avgPulse > 0.03
+          ? `rgba(29, 78, 216, ${0.06 + avgPulse * 0.22})`
+          : 'rgba(15, 23, 42, 0.045)';
 
-    for (let r = 0; r < rows; r++) {
-      grid[r] = [];
-      for (let c = 0; c < cols; c++) {
-        const baseX = offsetX + c * spacing;
-        const baseY = offsetY + r * spacing;
-
-        const isDataQubit = (r + c) % 2 === 0;
-        const isXCheck = !isDataQubit && r % 2 === 0;
-        const type = isDataQubit ? 'data' : (isXCheck ? 'x-check' : 'z-check');
-
-        const node = {
-          x: baseX,
-          y: baseY,
-          baseX: baseX,
-          baseY: baseY,
-          vx: 0,
-          vy: 0,
-          type: type,
-          radius: isDataQubit ? 2.2 : 1.8,
-          pulse: 0,
-          r: r,
-          c: c
-        };
-
-        nodes.push(node);
-        grid[r][c] = node;
-      }
+      bgCtx.beginPath();
+      bgCtx.moveTo(p1.x, p1.y);
+      bgCtx.lineTo(p2.x, p2.y);
+      bgCtx.stroke();
     }
 
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const curr = grid[r][c];
-        if (c + 1 < cols) {
-          links.push({ source: curr, target: grid[r][c + 1] });
-        }
-        if (r + 1 < rows) {
-          links.push({ source: curr, target: grid[r + 1][c] });
-        }
+    // Draw data and ancilla check nodes
+    for (let i = 0; i < nodes.length; i++) {
+      const node = nodes[i];
+      const hasPulse = node.pulse > 0.03;
+
+      bgCtx.beginPath();
+      bgCtx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+
+      if (node.type === 'data') {
+        bgCtx.fillStyle = hasPulse
+          ? `rgba(29, 78, 216, ${0.28 + node.pulse * 0.42})`
+          : 'rgba(100, 116, 139, 0.25)';
+        bgCtx.fill();
+      } else {
+        bgCtx.fillStyle = '#ffffff';
+        bgCtx.fill();
+        bgCtx.strokeStyle = hasPulse
+          ? `rgba(29, 78, 216, ${0.35 + node.pulse * 0.35})`
+          : 'rgba(148, 163, 184, 0.32)';
+        bgCtx.lineWidth = 1;
+        bgCtx.stroke();
       }
     }
   }
 
-  function animateLattice(timestamp) {
-    if (!bgIsRunning || !bgCtx) return;
+  function stepLattice() {
+    rafId = null;
+    if (!latticeEnabled || !bgCtx || window.innerWidth <= 960) return;
 
-    bgCtx.clearRect(0, 0, bgWidth, bgHeight);
-
-    const springK = 0.045;
-    const damping = 0.88;
-    const interactionRadius = 130;
+    const springK = 0.05;
+    const damping = 0.86;
+    const interactionRadius = 135;
+    let stillMoving = false;
 
     for (let i = 0; i < nodes.length; i++) {
       const node = nodes[i];
 
-      if (mouse.active) {
+      if (mouse.active && !prefersReducedMotion) {
         const dx = mouse.x - node.x;
         const dy = mouse.y - node.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
+        const dist = Math.hypot(dx, dy);
 
-        if (dist < interactionRadius && dist > 0) {
-          const force = (1 - dist / interactionRadius) * 18;
-          node.vx -= (dx / dist) * force * 0.12;
-          node.vy -= (dy / dist) * force * 0.12;
-          node.pulse = Math.min(1, node.pulse + 0.08);
+        if (dist < interactionRadius && dist > 0.1) {
+          const force = (1 - dist / interactionRadius) * 14;
+          node.vx -= (dx / dist) * force * 0.1;
+          node.vy -= (dy / dist) * force * 0.1;
+          node.pulse = Math.min(1, node.pulse + 0.09);
         }
       }
 
@@ -114,263 +128,201 @@
 
       node.vx = (node.vx + fx) * damping;
       node.vy = (node.vy + fy) * damping;
-
       node.x += node.vx;
       node.y += node.vy;
+      node.pulse *= 0.93;
 
-      node.pulse *= 0.94;
-    }
+      if (node.pulse < 0.005) node.pulse = 0;
 
-    // Draw clean subtle lattice links
-    bgCtx.lineWidth = 1.0;
-    for (let i = 0; i < links.length; i++) {
-      const link = links[i];
-      const p1 = link.source;
-      const p2 = link.target;
-      const avgPulse = (p1.pulse + p2.pulse) * 0.5;
-
-      if (avgPulse > 0.05) {
-        bgCtx.strokeStyle = `rgba(37, 99, 235, ${0.08 + avgPulse * 0.22})`; // Subtle blue pulse
+      if (
+        Math.abs(node.vx) > 0.015 ||
+        Math.abs(node.vy) > 0.015 ||
+        Math.abs(node.baseX - node.x) > 0.05 ||
+        Math.abs(node.baseY - node.y) > 0.05 ||
+        node.pulse > 0.005
+      ) {
+        stillMoving = true;
       } else {
-        bgCtx.strokeStyle = 'rgba(15, 23, 42, 0.038)'; // Clean subtle neutral line
-      }
-
-      bgCtx.beginPath();
-      bgCtx.moveTo(p1.x, p1.y);
-      bgCtx.lineTo(p2.x, p2.y);
-      bgCtx.stroke();
-    }
-
-    // Draw nodes
-    for (let i = 0; i < nodes.length; i++) {
-      const node = nodes[i];
-      const hasPulse = node.pulse > 0.05;
-
-      bgCtx.beginPath();
-      bgCtx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-
-      if (node.type === 'data') {
-        bgCtx.fillStyle = hasPulse
-          ? `rgba(37, 99, 235, ${0.35 + node.pulse * 0.35})`
-          : 'rgba(71, 85, 105, 0.24)';
-        bgCtx.fill();
-      } else {
-        bgCtx.fillStyle = '#ffffff';
-        bgCtx.fill();
-        bgCtx.strokeStyle = hasPulse
-          ? `rgba(37, 99, 235, ${0.4 + node.pulse * 0.3})`
-          : 'rgba(148, 163, 184, 0.25)';
-        bgCtx.lineWidth = 1.0;
-        bgCtx.stroke();
+        node.x = node.baseX;
+        node.y = node.baseY;
+        node.vx = 0;
+        node.vy = 0;
       }
     }
 
-    bgAnimationFrameId = requestAnimationFrame(animateLattice);
+    drawLatticeFrame();
+
+    if (stillMoving || mouse.active) {
+      rafId = requestAnimationFrame(stepLattice);
+    }
   }
 
+  function wakeLattice() {
+    if (!latticeEnabled || !bgCtx || rafId !== null || window.innerWidth <= 960) return;
+    rafId = requestAnimationFrame(stepLattice);
+  }
+
+  function initLattice() {
+    if (!bgCanvas) return;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    if (window.innerWidth <= 960) {
+      nodes = [];
+      links = [];
+      return;
+    }
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    bgCtx = bgCanvas.getContext('2d');
+    bgWidth = window.innerWidth;
+    bgHeight = window.innerHeight;
+    bgCanvas.width = Math.floor(bgWidth * dpr);
+    bgCanvas.height = Math.floor(bgHeight * dpr);
+    bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    nodes = [];
+    links = [];
+
+    const spacing = Math.max(76, Math.min(98, Math.floor(bgWidth / 15)));
+    const cols = Math.ceil(bgWidth / spacing) + 2;
+    const rows = Math.ceil(bgHeight / spacing) + 2;
+    const offsetX = (bgWidth - (cols - 1) * spacing) / 2;
+    const offsetY = (bgHeight - (rows - 1) * spacing) / 2;
+
+    const grid = [];
+    for (let r = 0; r < rows; r++) {
+      grid[r] = [];
+      for (let c = 0; c < cols; c++) {
+        const baseX = offsetX + c * spacing;
+        const baseY = offsetY + r * spacing;
+        const isData = (r + c) % 2 === 0;
+        const node = {
+          x: baseX,
+          y: baseY,
+          baseX,
+          baseY,
+          vx: 0,
+          vy: 0,
+          type: isData ? 'data' : 'check',
+          radius: isData ? 2.1 : 1.7,
+          pulse: 0
+        };
+        nodes.push(node);
+        grid[r][c] = node;
+      }
+    }
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const curr = grid[r][c];
+        if (c + 1 < cols) links.push({ source: curr, target: grid[r][c + 1] });
+        if (r + 1 < rows) links.push({ source: curr, target: grid[r + 1][c] });
+      }
+    }
+
+    drawLatticeFrame();
+  }
+
+  updateLatticeUI();
+
   if (bgCanvas) {
-    window.addEventListener('mousemove', (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-      mouse.active = true;
-    }, { passive: true });
+    initLattice();
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+        mouse.active = true;
+        wakeLattice();
+      },
+      { passive: true }
+    );
 
     window.addEventListener('mouseleave', () => {
       mouse.active = false;
     });
 
-    let resizeTimeout;
+    let resizeTimer;
     window.addEventListener('resize', () => {
-      clearTimeout(resizeTimeout);
-      resizeTimeout = setTimeout(initLattice, 150);
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(initLattice, 150);
     });
-
-    initLattice();
-    if (!prefersReducedMotion) {
-      bgAnimationFrameId = requestAnimationFrame(animateLattice);
-    } else {
-      animateLattice(0);
-      bgIsRunning = false;
-    }
-
-    const toggleAnimBtn = document.getElementById('toggle-anim-btn');
-    if (toggleAnimBtn) {
-      toggleAnimBtn.addEventListener('click', () => {
-        bgIsRunning = !bgIsRunning;
-        if (bgIsRunning) {
-          bgAnimationFrameId = requestAnimationFrame(animateLattice);
-        } else {
-          cancelAnimationFrame(bgAnimationFrameId);
-        }
-        showToast(bgIsRunning ? 'Background animation resumed' : 'Background animation paused');
-      });
-    }
   }
 
-  // -------------------------------------------------------------------------
-  // 2. Publication Search & Category Filtering
-  // -------------------------------------------------------------------------
-  const searchInput = document.getElementById('pub-search');
-  const searchClear = document.getElementById('search-clear');
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const pubItems = document.querySelectorAll('.pub-item');
-  const pubCountEl = document.getElementById('pub-count');
-  const noResultsEl = document.getElementById('no-results');
-
-  let currentCategory = 'all';
-  let searchQuery = '';
-
-  function filterPublications() {
-    let visibleCount = 0;
-    const query = searchQuery.toLowerCase().trim();
-
-    pubItems.forEach((item) => {
-      const title = item.querySelector('.pub-title')?.textContent.toLowerCase() || '';
-      const authors = item.querySelector('.pub-authors')?.textContent.toLowerCase() || '';
-      const tags = item.getAttribute('data-tags')?.toLowerCase() || '';
-      const category = item.getAttribute('data-category') || '';
-      const abstract = item.querySelector('.abstract-content')?.textContent.toLowerCase() || '';
-
-      const matchesSearch =
-        !query ||
-        title.includes(query) ||
-        authors.includes(query) ||
-        tags.includes(query) ||
-        abstract.includes(query);
-
-      const matchesCategory =
-        currentCategory === 'all' || category === currentCategory || tags.includes(currentCategory);
-
-      if (matchesSearch && matchesCategory) {
-        item.classList.remove('hidden');
-        visibleCount++;
-      } else {
-        item.classList.add('hidden');
+  if (toggleLatticeBtn) {
+    toggleLatticeBtn.addEventListener('click', () => {
+      latticeEnabled = !latticeEnabled;
+      updateLatticeUI();
+      try {
+        window.localStorage.setItem('qec-lattice', latticeEnabled ? 'on' : 'off');
+      } catch (_) {
+        // Ignore storage errors
       }
-    });
-
-    if (pubCountEl) {
-      pubCountEl.textContent = `${visibleCount} work${visibleCount === 1 ? '' : 's'}`;
-    }
-
-    if (noResultsEl) {
-      noResultsEl.style.display = visibleCount === 0 ? 'block' : 'none';
-    }
-
-    if (searchClear) {
-      searchClear.style.display = query.length > 0 ? 'flex' : 'none';
-    }
-  }
-
-  if (searchInput) {
-    searchInput.addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      filterPublications();
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === '/' && document.activeElement !== searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
-        e.preventDefault();
-        searchInput.focus();
-        searchInput.select();
-      }
-      if (e.key === 'Escape' && document.activeElement === searchInput) {
-        searchInput.value = '';
-        searchQuery = '';
-        searchInput.blur();
-        filterPublications();
+      if (latticeEnabled) {
+        initLattice();
+      } else if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
       }
     });
   }
 
-  if (searchClear) {
-    searchClear.addEventListener('click', () => {
-      searchInput.value = '';
-      searchQuery = '';
-      searchInput.focus();
-      filterPublications();
-    });
-  }
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentCategory = btn.getAttribute('data-filter') || 'all';
-      filterPublications();
-    });
-  });
-
   // -------------------------------------------------------------------------
-  // 4. Expandable Drawers (Abstract & BibTeX) & Email Copier
+  // 2. Expandable Drawers (Abstract & BibTeX) & Clipboard Actions
   // -------------------------------------------------------------------------
   document.addEventListener('click', (e) => {
     const abstractBtn = e.target.closest('.btn-toggle-abstract');
     if (abstractBtn) {
-      const pubItem = abstractBtn.closest('.pub-item');
-      const drawer = pubItem.querySelector('.abstract-drawer');
-      const isExpanded = drawer.classList.contains('open');
-
-      drawer.classList.toggle('open');
-      abstractBtn.setAttribute('aria-expanded', !isExpanded);
-      abstractBtn.classList.toggle('active', !isExpanded);
+      const workRow = abstractBtn.closest('.work-row');
+      const drawer = workRow.querySelector('.abstract-drawer');
+      const isOpen = drawer.classList.toggle('open');
+      abstractBtn.setAttribute('aria-expanded', String(isOpen));
+      abstractBtn.classList.toggle('active', isOpen);
       return;
     }
 
     const bibtexBtn = e.target.closest('.btn-toggle-bibtex');
     if (bibtexBtn) {
-      const pubItem = bibtexBtn.closest('.pub-item');
-      const drawer = pubItem.querySelector('.bibtex-drawer');
-      const isExpanded = drawer.classList.contains('open');
-
-      drawer.classList.toggle('open');
-      bibtexBtn.setAttribute('aria-expanded', !isExpanded);
-      bibtexBtn.classList.toggle('active', !isExpanded);
+      const workRow = bibtexBtn.closest('.work-row');
+      const drawer = workRow.querySelector('.bibtex-drawer');
+      const isOpen = drawer.classList.toggle('open');
+      bibtexBtn.setAttribute('aria-expanded', String(isOpen));
+      bibtexBtn.classList.toggle('active', isOpen);
       return;
     }
 
     const copyBibBtn = e.target.closest('.bibtex-copy-btn');
     if (copyBibBtn) {
-      const bibContent = copyBibBtn.closest('.bibtex-wrapper').querySelector('.bibtex-content').textContent;
-      copyToClipboard(bibContent, 'BibTeX entry copied to clipboard');
-      const originalText = copyBibBtn.innerHTML;
-      copyBibBtn.innerHTML = `
-        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg> Copied!`;
-      setTimeout(() => {
-        copyBibBtn.innerHTML = originalText;
-      }, 2000);
-      return;
-    }
-
-    const copyEmailBtn = e.target.closest('.btn-copy-email');
-    if (copyEmailBtn) {
-      const email = copyEmailBtn.getAttribute('data-email');
-      if (email) {
-        copyToClipboard(email, 'Email address copied to clipboard');
-      }
+      const bibText = copyBibBtn.closest('.code-box').querySelector('.bibtex-content').textContent;
+      copyToClipboard(bibText, 'BibTeX copied to clipboard');
+      flashButtonLabel(copyBibBtn, 'Copied');
       return;
     }
 
     const pipCopyBtn = e.target.closest('.pip-copy');
     if (pipCopyBtn) {
-      const cmd = pipCopyBtn.closest('.pip-box').querySelector('.pip-cmd').textContent.trim();
-      copyToClipboard(cmd, 'pip command copied to clipboard');
-      const originalHtml = pipCopyBtn.innerHTML;
-      pipCopyBtn.innerHTML = `
-        <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg> Copied!`;
-      setTimeout(() => {
-        pipCopyBtn.innerHTML = originalHtml;
-      }, 2000);
-      return;
+      const cmd = pipCopyBtn.closest('.install-bar').querySelector('.pip-cmd').textContent.trim();
+      copyToClipboard(cmd, 'Install command copied');
+      flashButtonLabel(pipCopyBtn, 'Copied');
     }
   });
 
+  function flashButtonLabel(btn, tempLabel) {
+    const original = btn.dataset.originalLabel || btn.textContent;
+    btn.dataset.originalLabel = original;
+    btn.textContent = tempLabel;
+    clearTimeout(btn._resetTimer);
+    btn._resetTimer = setTimeout(() => {
+      btn.textContent = original;
+    }, 1800);
+  }
+
   // -------------------------------------------------------------------------
-  // 5. Clipboard & Toast Notifications
+  // 3. Clipboard & Toast Notification
   // -------------------------------------------------------------------------
   const toast = document.getElementById('toast');
   let toastTimeout;
@@ -382,62 +334,41 @@
     clearTimeout(toastTimeout);
     toastTimeout = setTimeout(() => {
       toast.classList.remove('show');
-    }, 2800);
+    }, 2400);
   }
 
   function copyToClipboard(text, successMsg) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => {
-        showToast(successMsg || 'Copied to clipboard');
-      }).catch(() => {
-        fallbackCopy(text, successMsg);
-      });
+      navigator.clipboard
+        .writeText(text)
+        .then(() => showToast(successMsg))
+        .catch(() => fallbackCopy(text, successMsg));
     } else {
       fallbackCopy(text, successMsg);
     }
   }
 
   function fallbackCopy(text, successMsg) {
-    const textArea = document.createElement('textarea');
-    textArea.value = text;
-    textArea.style.position = 'fixed';
-    textArea.style.opacity = '0';
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
     try {
       document.execCommand('copy');
-      showToast(successMsg || 'Copied to clipboard');
-    } catch (err) {
-      showToast('Failed to copy');
+      showToast(successMsg);
+    } catch (_) {
+      showToast('Could not copy to clipboard');
     }
-    document.body.removeChild(textArea);
+    document.body.removeChild(textarea);
   }
 
   // -------------------------------------------------------------------------
-  // 6. Back to Top Button
-  // -------------------------------------------------------------------------
-  const backToTopBtn = document.getElementById('back-to-top');
-  if (backToTopBtn) {
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 350) {
-        backToTopBtn.style.display = 'flex';
-      } else {
-        backToTopBtn.style.display = 'none';
-      }
-    }, { passive: true });
-
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
-  // -------------------------------------------------------------------------
-  // 7. Dynamic Year
+  // 4. Current Year
   // -------------------------------------------------------------------------
   const yearEl = document.getElementById('year');
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
   }
-
 })();
